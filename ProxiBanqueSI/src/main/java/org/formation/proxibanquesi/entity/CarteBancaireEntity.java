@@ -2,7 +2,19 @@ package org.formation.proxibanquesi.entity;
 
 import jakarta.persistence.*;
 import java.time.LocalDate;
+import com.fasterxml.jackson.annotation.JsonSubTypes;
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
 
+
+@JsonTypeInfo(
+        use = JsonTypeInfo.Id.NAME,
+        include = JsonTypeInfo.As.PROPERTY,
+        property = "type"
+)
+@JsonSubTypes({
+        @JsonSubTypes.Type(value = VisaElectronEntity.class, name = "electron"),
+        @JsonSubTypes.Type(value = VisaPremierEntity.class, name = "premier")
+})
 @Entity
 @Inheritance(strategy = InheritanceType.JOINED)
 public abstract class CarteBancaireEntity {
