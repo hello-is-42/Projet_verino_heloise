@@ -1,5 +1,129 @@
 login: heloise.verino
 
 Architechture en couche
-Realisé: gestion de client, gestion des cartes, gestion des comptes
+Realisé: gestion de client, gestion des cartes bancaires, gestion des comptes bancaires
 A Faire: Gestion de patrimoine, Simulations de crédit, Gestion des agences, Gestion des conseiller, Placements financiers et audit
+
+Utilisation de l'IA: aide pour le code et l'uml
+
+Difficultés rencontrer: difficultés pour bien comprendre le sujet, surtout sur les informations importantes. Par conséquent, difficultés pour créer l'UML, savoir quoi garder ou supprimer. Difficultés avec certains lombok mais aidé par l'ia.
+
+
+Curl:
+Client:
+
+Recuperer: curl -X GET http://localhost:8080/clients
+
+Récupérer un client par son ID: curl -X GET http://localhost:8080/clients/1
+
+Créer un client: curl -X POST http://localhost:8080/clients \
+-H "Content-Type: application/json" \
+-d '{
+  "nom": "Dupont",
+  "prenom": "Jean",
+  "adresse": "10 rue de Paris",
+  "codePostal": "75001",
+  "ville": "Paris",
+  "telephone": "0612345678",
+  "type": "PARTICULIER"
+}'
+
+
+Modifier un client: curl -X PUT http://localhost:8080/clients/1 \
+-H "Content-Type: application/json" \
+-d '{
+  "nom": "Martin",
+  "prenom": "Jean",
+  "adresse": "20 rue de Lyon",
+  "codePostal": "69001",
+  "ville": "Lyon",
+  "telephone": "0698765432",
+  "type": "PARTICULIER"
+}'
+
+Supprimer un client: curl -X DELETE http://localhost:8080/clients/1
+
+Comptes Bancaires:
+
+Récupérer tous les comptes: curl -X GET http://localhost:8080/comptes
+
+Récupérer un compte par son ID: curl -X GET http://localhost:8080/comptes/1
+
+Créer un compte courant: curl -X POST http://localhost:8080/comptes/courant \
+-H "Content-Type: application/json" \
+-d '{
+  "numeroCompte": "CC001",
+  "solde": 1500.0,
+  "dateOuverture": "2026-12-18",
+  "decouvertAutorise": 1000.0
+}'
+
+Créer un compte épargne: curl -X POST http://localhost:8080/comptes/epargne \
+-H "Content-Type: application/json" \
+-d '{
+  "numeroCompte": "CE001",
+  "solde": 5000.0,
+  "dateOuverture": "2026-12-18",
+  "tauxRemuneration": 0.03
+}'
+
+Modifier un compte
+curl -X PUT http://localhost:8080/comptes/1 \
+-H "Content-Type: application/json" \
+-d '{
+  "numeroCompte": "CC001",
+  "solde": 2000.0,
+  "dateOuverture": "2026-12-18"
+}'
+
+
+Supprimer un compte
+curl -X DELETE http://localhost:8080/comptes/1
+
+
+Effectuer un virement
+curl -X POST "http://localhost:8080/comptes/virement?idSource=1&idDestination=2&montant=200"
+
+Cartes bancaires
+Récupérer toutes les cartes
+curl -X GET http://localhost:8080/cartes
+
+
+Récupérer une carte par son ID
+curl -X GET http://localhost:8080/cartes/1
+
+
+Créer une Visa Electron
+curl -X POST http://localhost:8080/cartes/electron \
+-H "Content-Type: application/json" \
+-d '{
+  "numeroCarte": "1234567890123456",
+  "dateExpiration": "2029-12-31",
+  "active": true
+}'
+
+
+Créer une Visa Premier
+curl -X POST http://localhost:8080/cartes/premier \
+-H "Content-Type: application/json" \
+-d '{
+  "numeroCarte": "9876543210987654",
+  "dateExpiration": "2030-12-31",
+  "active": true
+}'
+
+
+Désactiver une carte
+curl -X PUT http://localhost:8080/cartes/1/desactiver
+
+
+Activer une carte
+curl -X PUT http://localhost:8080/cartes/1/activer
+
+
+
+
+
+
+
+
